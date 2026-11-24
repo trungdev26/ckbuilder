@@ -1,4 +1,4 @@
-# CKB Reorg Lab — Week 8 CLI prototype
+# CKB Reorg Lab — Week 9 CLI and offline report prototype
 
 Run a real two-node CKB reorg and check a separately running Cellora indexer's PostgreSQL state. This packages the Week 7 scenario; it is not yet a general adapter framework.
 
@@ -45,7 +45,8 @@ Each invocation creates a fresh `run-*` directory containing:
 - `console.log`: full scenario output.
 - `service-journal-*.jsonl`: append-only observations, including partial failures.
 - `evidence-service-*.json`: terminal trial/control results, atomic DB snapshots, runtime/source/binary hashes and cleanup events.
-- `result.json`: scenario exit code and evidence filename.
+- `result.json`: scenario exit code and evidence/HTML filenames.
+- `report.html`: self-contained readable report with the original evidence embedded.
 - Child node/indexer logs and node databases in their trial subdirectories.
 
 Normal success exits 0; failed setup/scenario/control exits nonzero. If the child exits before producing a report, `interrupted.json` records ERROR and points to the journal. Preflight failures print ERROR and do not start a scenario.
@@ -60,4 +61,20 @@ Fresh PostgreSQL databases use random `cellora_*` names and are retained as evid
 npm test
 ```
 
-These check config and result evaluation. The full demo is the integration test and requires the prerequisites. No private wallet keys, public-network transactions, UI, or production deployment are involved.
+These check config, result evaluation, report validation, safe export and import ordering. The full demo is the integration test and requires the prerequisites. No private wallet keys, public-network transactions or production deployment are involved.
+
+## Read a saved run offline
+
+Open the generated `report.html` directly in a browser. It shows the four trial stages, canonical block hashes, Cell observations, indexer restart, failure controls, cleanup and provenance. No server, database connection or external assets are needed to read it.
+
+To export an existing schema-v3 evidence file:
+
+```powershell
+npm run report -- --input path/to/evidence.json --output path/to/report.html
+```
+
+The output must not already exist. The viewer can also import a local evidence JSON file (maximum 2 MiB). Invalid or incomplete PASS evidence is rejected, and an invalid import replaces the previous result so it cannot leave an old PASS visible.
+
+These are reported observations from the runner, not independent verification of the blockchain or authentication of the evidence. A control PASS means the injected failure was detected and recovery checked; its observed ERROR/INCONCLUSIVE remains visible.
+
+Week 9 verified a new package directory with freshly installed npm dependencies, isolated ports and the existing CKB/Cellora/PostgreSQL installations. This is same-machine reproduction, not a fresh-machine installation test.

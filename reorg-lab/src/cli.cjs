@@ -1,8 +1,14 @@
 #!/usr/bin/env node
 const fs=require('node:fs'),path=require('node:path'),{spawn,spawnSync}=require('node:child_process');
 const {loadConfig,checkPorts}=require('./config.cjs');
+const {readEvidence,exportReport}=require('./report.cjs');
 async function main(){
  const [command,...args]=process.argv.slice(2);
+ if(command==='report'){
+  if(args.length!==4||args[0]!=='--input'||args[2]!=='--output')throw new Error('Usage: node src/cli.cjs report --input <evidence.json> --output <report.html>');
+  const output=exportReport(readEvidence(args[1]),args[3]);
+  console.log(JSON.stringify({event:'report_exported',output}));return;
+ }
  if(!['doctor','run'].includes(command)||args.length!==2||args[0]!=='--config')throw new Error('Usage: node src/cli.cjs doctor|run --config <file.json>');
  if(Number(process.versions.node.split('.')[0])<22)throw new Error('Node 22 or later is required');
  const c=loadConfig(args[1]);await checkPorts(Object.values(c.ports));
@@ -23,7 +29,11 @@ async function main(){
  const reports=fs.readdirSync(dir).filter(f=>/^evidence-service-.*\.json$/.test(f));
  const status={exitCode:exit,report:reports.length?reports[0]:null};
  if(!status.report){fs.writeFileSync(path.join(dir,'interrupted.json'),JSON.stringify({verdict:'ERROR',reason:'Scenario exited before final report; inspect journal and console.log'}));}
+ if(status.report){
+  try { status.htmlReport=path.basename(exportReport(readEvidence(path.join(dir,status.report)),path.join(dir,'report.html'))); }
+  catch(error){ status.reportError=error.message; status.exitCode=1; }
+ }
  fs.writeFileSync(path.join(dir,'result.json'),JSON.stringify(status,null,2));
- console.log(JSON.stringify({event:'run_finished',...status,directory:dir}));process.exitCode=exit;
+ console.log(JSON.stringify({event:'run_finished',...status,directory:dir}));process.exitCode=status.exitCode;
 }
 main().catch(error=>{console.error(JSON.stringify({verdict:'ERROR',error:error.message}));process.exitCode=1;});

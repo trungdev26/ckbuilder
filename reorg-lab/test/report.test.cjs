@@ -1,0 +1,21 @@
+const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+const {buildModel,createHtml,exportReport}=require('../src/report.cjs');
+const fixture=()=>JSON.parse(fs.readFileSync(path.join(__dirname,'fixtures/integration-v3.json'),'utf8'));
+test('real completed evidence produces trial and control timeline',()=>{const m=buildModel(fixture());assert.equal(m.verdict,'PASS');assert.equal(m.trials.length,1);assert.equal(m.trials[0].stages.length,4);assert.equal(m.controls[0].observed,'ERROR');assert.equal(m.controls[1].observed,'INCONCLUSIVE');});
+test('unsupported schema rejected',()=>{assert.throws(()=>buildModel({...fixture(),schemaVersion:99}),/schema/);});
+test('missing control does not become success',()=>{const e=fixture();delete e.controls.rpcDown;assert.throws(()=>buildModel(e),/control/);});
+test('missing successful trial stage rejected',()=>{const e=fixture();delete e.results[0].stages.reorg;assert.throws(()=>buildModel(e),/stage/);});
+test('control expectation pass needs actual failure observation',()=>{const e=fixture();e.evidence=e.evidence.filter(x=>x.event!=='control_rpc_recovery');assert.throws(()=>buildModel(e),/observation/);});
+test('trial errors remain errors with partial stages',()=>{const e=fixture();e.results[0]={run:1,verdict:'ERROR',error:'RPC stopped',stages:{}};assert.equal(buildModel(e).verdict,'ERROR');});
+test('cleanup errors override reported passing trial',()=>{const e=fixture();e.evidence.find(x=>x.event==='cleanup').failures=['process remains'];assert.equal(buildModel(e).verdict,'ERROR');});
+test('hostile imported text cannot terminate the inline script',()=>{const e=fixture();e.results[0].directory='</script><img src=x onerror=alert(1)>';const html=createHtml(e);assert(!html.includes(e.results[0].directory));assert(!html.includes('innerHTML'));assert(html.includes('textContent'));});
+test('export refuses to overwrite existing output',()=>{const os=require('node:os');const dir=fs.mkdtempSync(path.join(os.tmpdir(),'reorg-report-'));const out=path.join(dir,'report.html');try{exportReport(fixture(),out);assert.throws(()=>exportReport(fixture(),out),/exist/);}finally{fs.rmSync(dir,{recursive:true});}});
+test('empty passing stages are rejected as incomplete evidence',()=>{const e=fixture();e.results[0].stages={committed:{},reorg:{},recommit:{},restart:{}};assert.throws(()=>buildModel(e),/stage|commit/);});
+test('inconsistent restart database is rejected',()=>{const e=fixture();e.results[0].stages.restart.snapshot.databaseIdentity.oid='other';assert.throws(()=>buildModel(e),/restart|database/);});
+test('latest import failure cannot be overwritten by an older success',async()=>{
+ const {makeImporter}=require('../src/report.cjs');let release;const shown=[];
+ const importer=makeImporter((data,name)=>shown.push(['data',name]),(error,name)=>shown.push(['error',name]));
+ const first=importer({name:'old.json',size:10,text:()=>new Promise(r=>{release=r;})});
+ await importer({name:'new.json',size:2,text:async()=>'{'});
+ release('{}');await first;assert.deepEqual(shown,[['error','new.json']]);
+});
