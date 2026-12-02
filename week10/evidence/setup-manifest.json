@@ -1,0 +1,31 @@
+{
+  "limitations": [
+    "same host",
+    "prebuilt CKB and Cellora",
+    "existing Node and PostgreSQL installations",
+    "not independently reproduced"
+  ],
+  "installedPackages": 46,
+  "npmInstall": "npm ci --ignore-scripts --no-audit --no-fund",
+  "database": "new initdb cluster, SCRAM-SHA-256, loopback 5436",
+  "tools": [
+    {
+      "file": "ckb.exe",
+      "sha256": "9A0C8294191C6B122D71A6851E8CCD70938F2E65FDA8137D95DEEFCBEEB1CF14",
+      "bytes": 47920640
+    },
+    {
+      "file": "always_success",
+      "sha256": "EC795A637FAD8D6D2A04EA2D1A93E5CB77A45A499952ECD0DC2088A23F3FE710",
+      "bytes": 512
+    },
+    {
+      "file": "cellora-indexer.exe",
+      "sha256": "76472993249179398E6B8712BC6AD73366D2D9C7BE80BDFE223312FCE9824731",
+      "bytes": 15672832
+    }
+  ],
+  "packageDirectory": "package with spaces",
+  "platform": "Windows",
+  "node": "22.23.2"
+}

@@ -1,4 +1,4 @@
-# CKB Reorg Lab — Week 9 CLI and offline report prototype
+# CKB Reorg Lab — Week 10 reproduction prototype
 
 Run a real two-node CKB reorg and check a separately running Cellora indexer's PostgreSQL state. This packages the Week 7 scenario; it is not yet a general adapter framework.
 
@@ -12,6 +12,9 @@ Run a real two-node CKB reorg and check a separately running Cellora indexer's P
 Node/CKB/PostgreSQL/Cellora installation is not automated. The example is for Windows, the environment tested here. Fresh-machine and Linux reproduction remain unverified.
 
 ## Setup and run
+
+For the pinned Cellora build, startup patch, dedicated password-authenticated PostgreSQL cluster and troubleshooting, follow [the Windows setup guide](./SETUP-WINDOWS.md).
+
 
 ```powershell
 npm ci --ignore-scripts
@@ -78,3 +81,4 @@ The output must not already exist. The viewer can also import a local evidence J
 These are reported observations from the runner, not independent verification of the blockchain or authentication of the evidence. A control PASS means the injected failure was detected and recovery checked; its observed ERROR/INCONCLUSIVE remains visible.
 
 Week 9 verified a new package directory with freshly installed npm dependencies, isolated ports and the existing CKB/Cellora/PostgreSQL installations. This is same-machine reproduction, not a fresh-machine installation test.
+Week 10 additionally verified copied CKB/Cellora binaries at relative paths containing spaces and a newly initialized PostgreSQL cluster on port 5436. The same-machine and independent-reproduction limitations still apply.

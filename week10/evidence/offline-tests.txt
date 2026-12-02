@@ -1,0 +1,166 @@
+TAP version 13
+# Subtest: report command works outside package without config or database
+ok 1 - report command works outside package without config or database
+  ---
+  duration_ms: 152.3114
+  type: 'test'
+  ...
+# Subtest: malformed input exits nonzero and creates no report
+ok 2 - malformed input exits nonzero and creates no report
+  ---
+  duration_ms: 72.6583
+  type: 'test'
+  ...
+# Subtest: relative output is resolved beside config
+ok 3 - relative output is resolved beside config
+  ---
+  duration_ms: 10.9058
+  type: 'test'
+  ...
+# Subtest: reject duplicate ports
+ok 4 - reject duplicate ports
+  ---
+  duration_ms: 11.0706
+  type: 'test'
+  ...
+# Subtest: reject remote database
+ok 5 - reject remote database
+  ---
+  duration_ms: 9.2795
+  type: 'test'
+  ...
+# Subtest: reject non-file binary
+ok 6 - reject non-file binary
+  ---
+  duration_ms: 9.6982
+  type: 'test'
+  ...
+# Subtest: reject invalid trial count
+ok 7 - reject invalid trial count
+  ---
+  duration_ms: 11.2153
+  type: 'test'
+  ...
+# Subtest: occupied port fails preflight
+ok 8 - occupied port fails preflight
+  ---
+  duration_ms: 25.297
+  type: 'test'
+  ...
+# Subtest: real completed evidence produces trial and control timeline
+ok 9 - real completed evidence produces trial and control timeline
+  ---
+  duration_ms: 11.6539
+  type: 'test'
+  ...
+# Subtest: unsupported schema rejected
+ok 10 - unsupported schema rejected
+  ---
+  duration_ms: 1.0622
+  type: 'test'
+  ...
+# Subtest: missing control does not become success
+ok 11 - missing control does not become success
+  ---
+  duration_ms: 0.7346
+  type: 'test'
+  ...
+# Subtest: missing successful trial stage rejected
+ok 12 - missing successful trial stage rejected
+  ---
+  duration_ms: 0.752
+  type: 'test'
+  ...
+# Subtest: control expectation pass needs actual failure observation
+ok 13 - control expectation pass needs actual failure observation
+  ---
+  duration_ms: 0.7709
+  type: 'test'
+  ...
+# Subtest: trial errors remain errors with partial stages
+ok 14 - trial errors remain errors with partial stages
+  ---
+  duration_ms: 0.5585
+  type: 'test'
+  ...
+# Subtest: cleanup errors override reported passing trial
+ok 15 - cleanup errors override reported passing trial
+  ---
+  duration_ms: 0.6142
+  type: 'test'
+  ...
+# Subtest: hostile imported text cannot terminate the inline script
+ok 16 - hostile imported text cannot terminate the inline script
+  ---
+  duration_ms: 1.6053
+  type: 'test'
+  ...
+# Subtest: export refuses to overwrite existing output
+ok 17 - export refuses to overwrite existing output
+  ---
+  duration_ms: 5.9611
+  type: 'test'
+  ...
+# Subtest: empty passing stages are rejected as incomplete evidence
+ok 18 - empty passing stages are rejected as incomplete evidence
+  ---
+  duration_ms: 1.3093
+  type: 'test'
+  ...
+# Subtest: inconsistent restart database is rejected
+ok 19 - inconsistent restart database is rejected
+  ---
+  duration_ms: 0.7649
+  type: 'test'
+  ...
+# Subtest: latest import failure cannot be overwritten by an older success
+ok 20 - latest import failure cannot be overwritten by an older success
+  ---
+  duration_ms: 1.3509
+  type: 'test'
+  ...
+# Subtest: healthy canonical snapshot passes
+ok 21 - healthy canonical snapshot passes
+  ---
+  duration_ms: 1.3024
+  type: 'test'
+  ...
+# Subtest: dead worker cannot pass on retained data
+ok 22 - dead worker cannot pass on retained data
+  ---
+  duration_ms: 0.2151
+  type: 'test'
+  ...
+# Subtest: missing RPC cannot pass
+ok 23 - missing RPC cannot pass
+  ---
+  duration_ms: 0.1777
+  type: 'test'
+  ...
+# Subtest: stale checkpoint cannot pass
+ok 24 - stale checkpoint cannot pass
+  ---
+  duration_ms: 0.1577
+  type: 'test'
+  ...
+# Subtest: mixed snapshot cannot pass
+ok 25 - mixed snapshot cannot pass
+  ---
+  duration_ms: 0.3347
+  type: 'test'
+  ...
+# Subtest: canonical wrong application state fails
+ok 26 - canonical wrong application state fails
+  ---
+  duration_ms: 0.1584
+  type: 'test'
+  ...
+1..26
+# tests 26
+# suites 0
+# pass 26
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 334.622

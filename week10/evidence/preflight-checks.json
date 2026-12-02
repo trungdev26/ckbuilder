@@ -1,0 +1,23 @@
+{
+  "checks": [
+    {
+      "name": "missing CKB binary",
+      "exitCode": 1,
+      "message": "{\"verdict\":\"ERROR\",\"error\":\"ckbBin must point to a file\"}",
+      "verdict": "PASS"
+    },
+    {
+      "name": "database stopped",
+      "exitCode": 1,
+      "message": "{\"verdict\":\"ERROR\",\"error\":\"Preflight failed for psql.exe\"}",
+      "verdict": "PASS"
+    },
+    {
+      "name": "occupied RPC port",
+      "exitCode": 1,
+      "message": "{\"verdict\":\"ERROR\",\"error\":\"Port 22114 is in use or unavailable\"}",
+      "verdict": "PASS"
+    }
+  ],
+  "noScenarioArtifacts": true
+}
