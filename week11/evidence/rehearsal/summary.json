@@ -1,0 +1,60 @@
+[
+  {
+    "label": "repeated",
+    "exitCode": 0,
+    "reportedVerdict": "PASS",
+    "trialVerdicts": [
+      "PASS",
+      "PASS",
+      "PASS"
+    ],
+    "databaseOids": [
+      "16920",
+      "17098",
+      "17276"
+    ],
+    "controls": {
+      "rpcDown": "PASS",
+      "serviceStopped": "PASS"
+    },
+    "cleanupCount": 5,
+    "cleanupComplete": true,
+    "injectedPid": null
+  },
+  {
+    "label": "process-loss",
+    "exitCode": 1,
+    "reportedVerdict": "ERROR",
+    "trialVerdicts": [
+      "ERROR"
+    ],
+    "databaseOids": [
+      "17810"
+    ],
+    "controls": {
+      "rpcDown": "PASS",
+      "serviceStopped": "PASS"
+    },
+    "cleanupCount": 3,
+    "cleanupComplete": true,
+    "injectedPid": 38004
+  },
+  {
+    "label": "recovery",
+    "exitCode": 0,
+    "reportedVerdict": "PASS",
+    "trialVerdicts": [
+      "PASS"
+    ],
+    "databaseOids": [
+      "18344"
+    ],
+    "controls": {
+      "rpcDown": "PASS",
+      "serviceStopped": "PASS"
+    },
+    "cleanupCount": 3,
+    "cleanupComplete": true,
+    "injectedPid": null
+  }
+]

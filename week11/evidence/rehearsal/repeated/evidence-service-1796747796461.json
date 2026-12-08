@@ -1,0 +1,1506 @@
+{
+  "schemaVersion": 3,
+  "journal": "C:\\Users\\ADMIN\\Documents\\ChatGPT\\CKB\\reorg-lab\\runs\\week11-7012dd3f\\run-nuarT1\\service-journal-1796747718930.jsonl",
+  "provenance": {
+    "upstreamCommit": "a534c38f248c0406eeafee94adadb8c2c9072f8a",
+    "hashes": {
+      "runner": "fef7b2786928acecfdf6a78560f1e015316ccdbf205653672b93edd2644e2cbe",
+      "adapter": "b57f8d49a49b4f273f30de884fc074facc9ba6f250f8831a7ab752b8eb3e8456",
+      "evaluator": "9be631a3d7c94946b84c8ddf1fcf9bdd65d51124ab7ddcf672dfc681344d6db4",
+      "celloraBinary": "76472993249179398e6b8712bc6ad73366d2d9c7be80bdfe223312fce9824731",
+      "ckbBinary": "9a0c8294191c6b122d71a6851e8ccd70938f2e65fda8137d95deefcbeeb1cf14"
+    }
+  },
+  "evidence": [
+    {
+      "time": "2026-12-08T16:35:19.660Z",
+      "event": "provenance",
+      "upstreamCommit": "a534c38f248c0406eeafee94adadb8c2c9072f8a",
+      "hashes": {
+        "runner": "fef7b2786928acecfdf6a78560f1e015316ccdbf205653672b93edd2644e2cbe",
+        "adapter": "b57f8d49a49b4f273f30de884fc074facc9ba6f250f8831a7ab752b8eb3e8456",
+        "evaluator": "9be631a3d7c94946b84c8ddf1fcf9bdd65d51124ab7ddcf672dfc681344d6db4",
+        "celloraBinary": "76472993249179398e6b8712bc6ad73366d2d9c7be80bdfe223312fce9824731",
+        "ckbBinary": "9a0c8294191c6b122d71a6851e8ccd70938f2e65fda8137d95deefcbeeb1cf14"
+      }
+    },
+    {
+      "time": "2026-12-08T16:35:19.696Z",
+      "event": "environment",
+      "ckb": "ckb 0.208.0 (585395c 2026-07-14)",
+      "node": "v22.23.2",
+      "target": "cellora a534c38",
+      "pollMs": 1000,
+      "deadlineMs": 30000
+    },
+    {
+      "time": "2026-12-08T16:35:27.023Z",
+      "event": "snapshot",
+      "snapshot": {
+        "observedAt": "2026-12-08T16:35:26.943Z",
+        "servicePid": 10884,
+        "serviceAlive": true,
+        "serviceExitCode": null,
+        "spawnError": null,
+        "databaseIdentity": {
+          "oid": "16920",
+          "name": "cellora_mxex7c0c_vp"
+        },
+        "checkpoint": {
+          "height": 7,
+          "hash": "0x9506c66f87606598208eee1d23c98c00226c397a5be651cf6a788995f91ac06c"
+        },
+        "applicationState": {
+          "reorgLogRows": 0
+        },
+        "cells": {
+          "input": {
+            "state": "consumed",
+            "createdHeight": 0,
+            "consumedHeight": 7
+          },
+          "output": {
+            "state": "live",
+            "createdHeight": 7,
+            "consumedHeight": null
+          }
+        },
+        "records": {
+          "input": "consumed|7",
+          "output": "live|"
+        },
+        "error": null
+      },
+      "outcome": {
+        "verdict": "PASS",
+        "reason": "Canonical state and application assertion agree"
+      }
+    },
+    {
+      "time": "2026-12-08T16:35:27.024Z",
+      "event": "committed",
+      "run": 1,
+      "checkpoint": {
+        "height": 7,
+        "hash": "0x9506c66f87606598208eee1d23c98c00226c397a5be651cf6a788995f91ac06c"
+      },
+      "input": "consumed",
+      "output": "live",
+      "dbOid": "16920",
+      "oldBlockHash": "0x9506c66f87606598208eee1d23c98c00226c397a5be651cf6a788995f91ac06c",
+      "oldHeight": "0x7"
+    },
+    {
+      "time": "2026-12-08T16:35:30.752Z",
+      "event": "snapshot",
+      "snapshot": {
+        "observedAt": "2026-12-08T16:35:30.564Z",
+        "servicePid": 10884,
+        "serviceAlive": true,
+        "serviceExitCode": null,
+        "spawnError": null,
+        "databaseIdentity": {
+          "oid": "16920",
+          "name": "cellora_mxex7c0c_vp"
+        },
+        "checkpoint": {
+          "height": 12,
+          "hash": "0x51e81d411cea59aa031f8fcdc906bd3e5c5f591f869fc0eec9494a4b8e3a149f"
+        },
+        "applicationState": {
+          "reorgLogRows": 1
+        },
+        "cells": {
+          "input": {
+            "state": "live",
+            "createdHeight": 0,
+            "consumedHeight": null
+          },
+          "output": null
+        },
+        "records": {
+          "input": "live|",
+          "output": null
+        },
+        "error": null
+      },
+      "outcome": {
+        "verdict": "PASS",
+        "reason": "Canonical state and application assertion agree"
+      }
+    },
+    {
+      "time": "2026-12-08T16:35:30.752Z",
+      "event": "reorg",
+      "run": 1,
+      "checkpoint": {
+        "height": 12,
+        "hash": "0x51e81d411cea59aa031f8fcdc906bd3e5c5f591f869fc0eec9494a4b8e3a149f"
+      },
+      "input": "live",
+      "output": null,
+      "reorgLogRows": 1,
+      "canonicalAtOldHeight": "0x6f7e23be146ec2e6eb0437dcbade8d4d228a0c4d33d077838252e7b60d91f131"
+    },
+    {
+      "time": "2026-12-08T16:35:32.286Z",
+      "event": "snapshot",
+      "snapshot": {
+        "observedAt": "2026-12-08T16:35:32.220Z",
+        "servicePid": 10884,
+        "serviceAlive": true,
+        "serviceExitCode": null,
+        "spawnError": null,
+        "databaseIdentity": {
+          "oid": "16920",
+          "name": "cellora_mxex7c0c_vp"
+        },
+        "checkpoint": {
+          "height": 14,
+          "hash": "0x9e0838ba6c5a3a3bf2fd93245814f819763a581ff97e712f5c9db792c07d09e4"
+        },
+        "applicationState": {
+          "reorgLogRows": 1
+        },
+        "cells": {
+          "input": {
+            "state": "consumed",
+            "createdHeight": 0,
+            "consumedHeight": 14
+          },
+          "output": {
+            "state": "live",
+            "createdHeight": 14,
+            "consumedHeight": null
+          }
+        },
+        "records": {
+          "input": "consumed|14",
+          "output": "live|"
+        },
+        "error": null
+      },
+      "outcome": {
+        "verdict": "PASS",
+        "reason": "Canonical state and application assertion agree"
+      }
+    },
+    {
+      "time": "2026-12-08T16:35:32.341Z",
+      "event": "recommit",
+      "run": 1,
+      "blockHash": "0x9e0838ba6c5a3a3bf2fd93245814f819763a581ff97e712f5c9db792c07d09e4",
+      "outputRows": 1,
+      "checkpoint": {
+        "height": 14,
+        "hash": "0x9e0838ba6c5a3a3bf2fd93245814f819763a581ff97e712f5c9db792c07d09e4"
+      }
+    },
+    {
+      "time": "2026-12-08T16:35:35.886Z",
+      "event": "snapshot",
+      "snapshot": {
+        "observedAt": "2026-12-08T16:35:35.775Z",
+        "servicePid": 7672,
+        "serviceAlive": true,
+        "serviceExitCode": null,
+        "spawnError": null,
+        "databaseIdentity": {
+          "oid": "16920",
+          "name": "cellora_mxex7c0c_vp"
+        },
+        "checkpoint": {
+          "height": 15,
+          "hash": "0x7330f630c4b86c3a9f2dbb8e2d9acdc20ba2bb9908f2cf1348bbc747af6d2e82"
+        },
+        "applicationState": {
+          "reorgLogRows": 1
+        },
+        "cells": {
+          "input": {
+            "state": "consumed",
+            "createdHeight": 0,
+            "consumedHeight": 14
+          },
+          "output": {
+            "state": "live",
+            "createdHeight": 14,
+            "consumedHeight": null
+          }
+        },
+        "records": {
+          "input": "consumed|14",
+          "output": "live|"
+        },
+        "error": null
+      },
+      "outcome": {
+        "verdict": "PASS",
+        "reason": "Canonical state and application assertion agree"
+      }
+    },
+    {
+      "time": "2026-12-08T16:35:35.968Z",
+      "event": "trial_passed",
+      "run": 1,
+      "txHash": "0xf08aa6e421fdb6d3c3286fd3e139651462e339d2cc02f326d6451404e2a2f621",
+      "stages": {
+        "committed": {
+          "checkpoint": {
+            "height": 7,
+            "hash": "0x9506c66f87606598208eee1d23c98c00226c397a5be651cf6a788995f91ac06c"
+          },
+          "input": "consumed",
+          "output": "live",
+          "dbOid": "16920",
+          "oldBlockHash": "0x9506c66f87606598208eee1d23c98c00226c397a5be651cf6a788995f91ac06c",
+          "oldHeight": "0x7"
+        },
+        "reorg": {
+          "checkpoint": {
+            "height": 12,
+            "hash": "0x51e81d411cea59aa031f8fcdc906bd3e5c5f591f869fc0eec9494a4b8e3a149f"
+          },
+          "input": "live",
+          "output": null,
+          "reorgLogRows": 1,
+          "canonicalAtOldHeight": "0x6f7e23be146ec2e6eb0437dcbade8d4d228a0c4d33d077838252e7b60d91f131"
+        },
+        "recommit": {
+          "blockHash": "0x9e0838ba6c5a3a3bf2fd93245814f819763a581ff97e712f5c9db792c07d09e4",
+          "outputRows": 1,
+          "checkpoint": {
+            "height": 14,
+            "hash": "0x9e0838ba6c5a3a3bf2fd93245814f819763a581ff97e712f5c9db792c07d09e4"
+          }
+        },
+        "restart": {
+          "pidBefore": 10884,
+          "pidAfter": 7672,
+          "sameDatabase": true,
+          "snapshot": {
+            "observedAt": "2026-12-08T16:35:35.775Z",
+            "servicePid": 7672,
+            "serviceAlive": true,
+            "serviceExitCode": null,
+            "spawnError": null,
+            "databaseIdentity": {
+              "oid": "16920",
+              "name": "cellora_mxex7c0c_vp"
+            },
+            "checkpoint": {
+              "height": 15,
+              "hash": "0x7330f630c4b86c3a9f2dbb8e2d9acdc20ba2bb9908f2cf1348bbc747af6d2e82"
+            },
+            "applicationState": {
+              "reorgLogRows": 1
+            },
+            "cells": {
+              "input": {
+                "state": "consumed",
+                "createdHeight": 0,
+                "consumedHeight": 14
+              },
+              "output": {
+                "state": "live",
+                "createdHeight": 14,
+                "consumedHeight": null
+              }
+            },
+            "records": {
+              "input": "consumed|14",
+              "output": "live|"
+            },
+            "error": null
+          },
+          "newBlock": "0x7330f630c4b86c3a9f2dbb8e2d9acdc20ba2bb9908f2cf1348bbc747af6d2e82",
+          "outputRows": 1
+        }
+      },
+      "directory": "C:\\Users\\ADMIN\\Documents\\ChatGPT\\CKB\\reorg-lab\\runs\\week11-7012dd3f\\run-nuarT1\\service-run-1-1796747719698"
+    },
+    {
+      "time": "2026-12-08T16:35:36.979Z",
+      "event": "node_stopped",
+      "pid": 35200,
+      "exitCode": null,
+      "signal": "SIGTERM"
+    },
+    {
+      "time": "2026-12-08T16:35:36.980Z",
+      "event": "node_stopped",
+      "pid": 35948,
+      "exitCode": null,
+      "signal": "SIGTERM"
+    },
+    {
+      "time": "2026-12-08T16:35:36.981Z",
+      "event": "cleanup",
+      "servicePid": 7672,
+      "nodePids": [
+        35200,
+        35948
+      ],
+      "failures": [],
+      "verdict": "PASS"
+    },
+    {
+      "time": "2026-12-08T16:35:43.860Z",
+      "event": "snapshot",
+      "snapshot": {
+        "observedAt": "2026-12-08T16:35:43.760Z",
+        "servicePid": 26712,
+        "serviceAlive": true,
+        "serviceExitCode": null,
+        "spawnError": null,
+        "databaseIdentity": {
+          "oid": "17098",
+          "name": "cellora_mxex7pep_8n"
+        },
+        "checkpoint": {
+          "height": 7,
+          "hash": "0x539fb4b2e09e4e42ae0b3e3a9906e64e94dec00df7703e5e66603e387a238fba"
+        },
+        "applicationState": {
+          "reorgLogRows": 0
+        },
+        "cells": {
+          "input": {
+            "state": "consumed",
+            "createdHeight": 0,
+            "consumedHeight": 7
+          },
+          "output": {
+            "state": "live",
+            "createdHeight": 7,
+            "consumedHeight": null
+          }
+        },
+        "records": {
+          "input": "consumed|7",
+          "output": "live|"
+        },
+        "error": null
+      },
+      "outcome": {
+        "verdict": "PASS",
+        "reason": "Canonical state and application assertion agree"
+      }
+    },
+    {
+      "time": "2026-12-08T16:35:43.862Z",
+      "event": "committed",
+      "run": 2,
+      "checkpoint": {
+        "height": 7,
+        "hash": "0x539fb4b2e09e4e42ae0b3e3a9906e64e94dec00df7703e5e66603e387a238fba"
+      },
+      "input": "consumed",
+      "output": "live",
+      "dbOid": "17098",
+      "oldBlockHash": "0x539fb4b2e09e4e42ae0b3e3a9906e64e94dec00df7703e5e66603e387a238fba",
+      "oldHeight": "0x7"
+    },
+    {
+      "time": "2026-12-08T16:35:46.302Z",
+      "event": "snapshot",
+      "snapshot": {
+        "observedAt": "2026-12-08T16:35:46.190Z",
+        "servicePid": 26712,
+        "serviceAlive": true,
+        "serviceExitCode": null,
+        "spawnError": null,
+        "databaseIdentity": {
+          "oid": "17098",
+          "name": "cellora_mxex7pep_8n"
+        },
+        "checkpoint": {
+          "height": 11,
+          "hash": "0x5bf32431e05ecd8d0e5f840e47b423a65fb6d74f668c375f57096d8f6cfbb43e"
+        },
+        "applicationState": {
+          "reorgLogRows": 1
+        },
+        "cells": {
+          "input": {
+            "state": "live",
+            "createdHeight": 0,
+            "consumedHeight": null
+          },
+          "output": null
+        },
+        "records": {
+          "input": "live|",
+          "output": null
+        },
+        "error": null
+      },
+      "outcome": {
+        "verdict": "PASS",
+        "reason": "Canonical state and application assertion agree"
+      }
+    },
+    {
+      "time": "2026-12-08T16:35:46.303Z",
+      "event": "reorg",
+      "run": 2,
+      "checkpoint": {
+        "height": 11,
+        "hash": "0x5bf32431e05ecd8d0e5f840e47b423a65fb6d74f668c375f57096d8f6cfbb43e"
+      },
+      "input": "live",
+      "output": null,
+      "reorgLogRows": 1,
+      "canonicalAtOldHeight": "0xd61a755c7016c515fd44563c77339672f88c82f1cc42dae8691fe5bb65ce5c6e"
+    },
+    {
+      "time": "2026-12-08T16:35:46.798Z",
+      "event": "snapshot",
+      "snapshot": {
+        "observedAt": "2026-12-08T16:35:46.706Z",
+        "servicePid": 26712,
+        "serviceAlive": true,
+        "serviceExitCode": null,
+        "spawnError": null,
+        "databaseIdentity": {
+          "oid": "17098",
+          "name": "cellora_mxex7pep_8n"
+        },
+        "checkpoint": {
+          "height": 14,
+          "hash": "0x61ba373c71678fd7a088c8c93bc5e486ee62ff424d48403cf7c8331a6991b103"
+        },
+        "applicationState": {
+          "reorgLogRows": 1
+        },
+        "cells": {
+          "input": {
+            "state": "consumed",
+            "createdHeight": 0,
+            "consumedHeight": 14
+          },
+          "output": {
+            "state": "live",
+            "createdHeight": 14,
+            "consumedHeight": null
+          }
+        },
+        "records": {
+          "input": "consumed|14",
+          "output": "live|"
+        },
+        "error": null
+      },
+      "outcome": {
+        "verdict": "PASS",
+        "reason": "Canonical state and application assertion agree"
+      }
+    },
+    {
+      "time": "2026-12-08T16:35:46.898Z",
+      "event": "recommit",
+      "run": 2,
+      "blockHash": "0x61ba373c71678fd7a088c8c93bc5e486ee62ff424d48403cf7c8331a6991b103",
+      "outputRows": 1,
+      "checkpoint": {
+        "height": 14,
+        "hash": "0x61ba373c71678fd7a088c8c93bc5e486ee62ff424d48403cf7c8331a6991b103"
+      }
+    },
+    {
+      "time": "2026-12-08T16:35:50.441Z",
+      "event": "snapshot",
+      "snapshot": {
+        "observedAt": "2026-12-08T16:35:50.330Z",
+        "servicePid": 44472,
+        "serviceAlive": true,
+        "serviceExitCode": null,
+        "spawnError": null,
+        "databaseIdentity": {
+          "oid": "17098",
+          "name": "cellora_mxex7pep_8n"
+        },
+        "checkpoint": {
+          "height": 15,
+          "hash": "0xb0d704ddd0b65a081110f6ce9a79c8186768176dd2b35b6a4f83e3d3017beb10"
+        },
+        "applicationState": {
+          "reorgLogRows": 1
+        },
+        "cells": {
+          "input": {
+            "state": "consumed",
+            "createdHeight": 0,
+            "consumedHeight": 14
+          },
+          "output": {
+            "state": "live",
+            "createdHeight": 14,
+            "consumedHeight": null
+          }
+        },
+        "records": {
+          "input": "consumed|14",
+          "output": "live|"
+        },
+        "error": null
+      },
+      "outcome": {
+        "verdict": "PASS",
+        "reason": "Canonical state and application assertion agree"
+      }
+    },
+    {
+      "time": "2026-12-08T16:35:50.522Z",
+      "event": "trial_passed",
+      "run": 2,
+      "txHash": "0xf08aa6e421fdb6d3c3286fd3e139651462e339d2cc02f326d6451404e2a2f621",
+      "stages": {
+        "committed": {
+          "checkpoint": {
+            "height": 7,
+            "hash": "0x539fb4b2e09e4e42ae0b3e3a9906e64e94dec00df7703e5e66603e387a238fba"
+          },
+          "input": "consumed",
+          "output": "live",
+          "dbOid": "17098",
+          "oldBlockHash": "0x539fb4b2e09e4e42ae0b3e3a9906e64e94dec00df7703e5e66603e387a238fba",
+          "oldHeight": "0x7"
+        },
+        "reorg": {
+          "checkpoint": {
+            "height": 11,
+            "hash": "0x5bf32431e05ecd8d0e5f840e47b423a65fb6d74f668c375f57096d8f6cfbb43e"
+          },
+          "input": "live",
+          "output": null,
+          "reorgLogRows": 1,
+          "canonicalAtOldHeight": "0xd61a755c7016c515fd44563c77339672f88c82f1cc42dae8691fe5bb65ce5c6e"
+        },
+        "recommit": {
+          "blockHash": "0x61ba373c71678fd7a088c8c93bc5e486ee62ff424d48403cf7c8331a6991b103",
+          "outputRows": 1,
+          "checkpoint": {
+            "height": 14,
+            "hash": "0x61ba373c71678fd7a088c8c93bc5e486ee62ff424d48403cf7c8331a6991b103"
+          }
+        },
+        "restart": {
+          "pidBefore": 26712,
+          "pidAfter": 44472,
+          "sameDatabase": true,
+          "snapshot": {
+            "observedAt": "2026-12-08T16:35:50.330Z",
+            "servicePid": 44472,
+            "serviceAlive": true,
+            "serviceExitCode": null,
+            "spawnError": null,
+            "databaseIdentity": {
+              "oid": "17098",
+              "name": "cellora_mxex7pep_8n"
+            },
+            "checkpoint": {
+              "height": 15,
+              "hash": "0xb0d704ddd0b65a081110f6ce9a79c8186768176dd2b35b6a4f83e3d3017beb10"
+            },
+            "applicationState": {
+              "reorgLogRows": 1
+            },
+            "cells": {
+              "input": {
+                "state": "consumed",
+                "createdHeight": 0,
+                "consumedHeight": 14
+              },
+              "output": {
+                "state": "live",
+                "createdHeight": 14,
+                "consumedHeight": null
+              }
+            },
+            "records": {
+              "input": "consumed|14",
+              "output": "live|"
+            },
+            "error": null
+          },
+          "newBlock": "0xb0d704ddd0b65a081110f6ce9a79c8186768176dd2b35b6a4f83e3d3017beb10",
+          "outputRows": 1
+        }
+      },
+      "directory": "C:\\Users\\ADMIN\\Documents\\ChatGPT\\CKB\\reorg-lab\\runs\\week11-7012dd3f\\run-nuarT1\\service-run-2-1796747736981"
+    },
+    {
+      "time": "2026-12-08T16:35:51.536Z",
+      "event": "node_stopped",
+      "pid": 44808,
+      "exitCode": null,
+      "signal": "SIGTERM"
+    },
+    {
+      "time": "2026-12-08T16:35:51.541Z",
+      "event": "node_stopped",
+      "pid": 35360,
+      "exitCode": null,
+      "signal": "SIGTERM"
+    },
+    {
+      "time": "2026-12-08T16:35:51.543Z",
+      "event": "cleanup",
+      "servicePid": 44472,
+      "nodePids": [
+        44808,
+        35360
+      ],
+      "failures": [],
+      "verdict": "PASS"
+    },
+    {
+      "time": "2026-12-08T16:35:58.572Z",
+      "event": "snapshot",
+      "snapshot": {
+        "observedAt": "2026-12-08T16:35:58.472Z",
+        "servicePid": 37992,
+        "serviceAlive": true,
+        "serviceExitCode": null,
+        "spawnError": null,
+        "databaseIdentity": {
+          "oid": "17276",
+          "name": "cellora_mxex80m5_3q"
+        },
+        "checkpoint": {
+          "height": 8,
+          "hash": "0x677850b7aa39dd59f0c24ca7696b9ae6ec54093381fe5d03be0ed77f0d9b0c92"
+        },
+        "applicationState": {
+          "reorgLogRows": 0
+        },
+        "cells": {
+          "input": {
+            "state": "consumed",
+            "createdHeight": 0,
+            "consumedHeight": 8
+          },
+          "output": {
+            "state": "live",
+            "createdHeight": 8,
+            "consumedHeight": null
+          }
+        },
+        "records": {
+          "input": "consumed|8",
+          "output": "live|"
+        },
+        "error": null
+      },
+      "outcome": {
+        "verdict": "PASS",
+        "reason": "Canonical state and application assertion agree"
+      }
+    },
+    {
+      "time": "2026-12-08T16:35:58.573Z",
+      "event": "committed",
+      "run": 3,
+      "checkpoint": {
+        "height": 8,
+        "hash": "0x677850b7aa39dd59f0c24ca7696b9ae6ec54093381fe5d03be0ed77f0d9b0c92"
+      },
+      "input": "consumed",
+      "output": "live",
+      "dbOid": "17276",
+      "oldBlockHash": "0x677850b7aa39dd59f0c24ca7696b9ae6ec54093381fe5d03be0ed77f0d9b0c92",
+      "oldHeight": "0x8"
+    },
+    {
+      "time": "2026-12-08T16:36:01.325Z",
+      "event": "snapshot",
+      "snapshot": {
+        "observedAt": "2026-12-08T16:36:01.215Z",
+        "servicePid": 37992,
+        "serviceAlive": true,
+        "serviceExitCode": null,
+        "spawnError": null,
+        "databaseIdentity": {
+          "oid": "17276",
+          "name": "cellora_mxex80m5_3q"
+        },
+        "checkpoint": {
+          "height": 12,
+          "hash": "0x6cce8c752404f44402f5380e5bc35d36ccfc8c930fbf58fdf4ade012382a878d"
+        },
+        "applicationState": {
+          "reorgLogRows": 1
+        },
+        "cells": {
+          "input": {
+            "state": "live",
+            "createdHeight": 0,
+            "consumedHeight": null
+          },
+          "output": null
+        },
+        "records": {
+          "input": "live|",
+          "output": null
+        },
+        "error": null
+      },
+      "outcome": {
+        "verdict": "PASS",
+        "reason": "Canonical state and application assertion agree"
+      }
+    },
+    {
+      "time": "2026-12-08T16:36:01.326Z",
+      "event": "reorg",
+      "run": 3,
+      "checkpoint": {
+        "height": 12,
+        "hash": "0x6cce8c752404f44402f5380e5bc35d36ccfc8c930fbf58fdf4ade012382a878d"
+      },
+      "input": "live",
+      "output": null,
+      "reorgLogRows": 1,
+      "canonicalAtOldHeight": "0xe7f6b8b735994691ed09c499c434de1da9b80eaf5d1749b7187b63be856e8aee"
+    },
+    {
+      "time": "2026-12-08T16:36:02.908Z",
+      "event": "snapshot",
+      "snapshot": {
+        "observedAt": "2026-12-08T16:36:02.804Z",
+        "servicePid": 37992,
+        "serviceAlive": true,
+        "serviceExitCode": null,
+        "spawnError": null,
+        "databaseIdentity": {
+          "oid": "17276",
+          "name": "cellora_mxex80m5_3q"
+        },
+        "checkpoint": {
+          "height": 15,
+          "hash": "0x534d9379c56b93a2aa535ac8db180591959fe7c5c8659b051ec57489c34b52a0"
+        },
+        "applicationState": {
+          "reorgLogRows": 1
+        },
+        "cells": {
+          "input": {
+            "state": "consumed",
+            "createdHeight": 0,
+            "consumedHeight": 15
+          },
+          "output": {
+            "state": "live",
+            "createdHeight": 15,
+            "consumedHeight": null
+          }
+        },
+        "records": {
+          "input": "consumed|15",
+          "output": "live|"
+        },
+        "error": null
+      },
+      "outcome": {
+        "verdict": "PASS",
+        "reason": "Canonical state and application assertion agree"
+      }
+    },
+    {
+      "time": "2026-12-08T16:36:02.990Z",
+      "event": "recommit",
+      "run": 3,
+      "blockHash": "0x534d9379c56b93a2aa535ac8db180591959fe7c5c8659b051ec57489c34b52a0",
+      "outputRows": 1,
+      "checkpoint": {
+        "height": 15,
+        "hash": "0x534d9379c56b93a2aa535ac8db180591959fe7c5c8659b051ec57489c34b52a0"
+      }
+    },
+    {
+      "time": "2026-12-08T16:36:06.472Z",
+      "event": "snapshot",
+      "snapshot": {
+        "observedAt": "2026-12-08T16:36:06.409Z",
+        "servicePid": 43192,
+        "serviceAlive": true,
+        "serviceExitCode": null,
+        "spawnError": null,
+        "databaseIdentity": {
+          "oid": "17276",
+          "name": "cellora_mxex80m5_3q"
+        },
+        "checkpoint": {
+          "height": 16,
+          "hash": "0x38f49924630e16edd7861cb7fe0ff2bd964cb01a28556b7340d8b64b86789386"
+        },
+        "applicationState": {
+          "reorgLogRows": 1
+        },
+        "cells": {
+          "input": {
+            "state": "consumed",
+            "createdHeight": 0,
+            "consumedHeight": 15
+          },
+          "output": {
+            "state": "live",
+            "createdHeight": 15,
+            "consumedHeight": null
+          }
+        },
+        "records": {
+          "input": "consumed|15",
+          "output": "live|"
+        },
+        "error": null
+      },
+      "outcome": {
+        "verdict": "PASS",
+        "reason": "Canonical state and application assertion agree"
+      }
+    },
+    {
+      "time": "2026-12-08T16:36:06.638Z",
+      "event": "trial_passed",
+      "run": 3,
+      "txHash": "0xf08aa6e421fdb6d3c3286fd3e139651462e339d2cc02f326d6451404e2a2f621",
+      "stages": {
+        "committed": {
+          "checkpoint": {
+            "height": 8,
+            "hash": "0x677850b7aa39dd59f0c24ca7696b9ae6ec54093381fe5d03be0ed77f0d9b0c92"
+          },
+          "input": "consumed",
+          "output": "live",
+          "dbOid": "17276",
+          "oldBlockHash": "0x677850b7aa39dd59f0c24ca7696b9ae6ec54093381fe5d03be0ed77f0d9b0c92",
+          "oldHeight": "0x8"
+        },
+        "reorg": {
+          "checkpoint": {
+            "height": 12,
+            "hash": "0x6cce8c752404f44402f5380e5bc35d36ccfc8c930fbf58fdf4ade012382a878d"
+          },
+          "input": "live",
+          "output": null,
+          "reorgLogRows": 1,
+          "canonicalAtOldHeight": "0xe7f6b8b735994691ed09c499c434de1da9b80eaf5d1749b7187b63be856e8aee"
+        },
+        "recommit": {
+          "blockHash": "0x534d9379c56b93a2aa535ac8db180591959fe7c5c8659b051ec57489c34b52a0",
+          "outputRows": 1,
+          "checkpoint": {
+            "height": 15,
+            "hash": "0x534d9379c56b93a2aa535ac8db180591959fe7c5c8659b051ec57489c34b52a0"
+          }
+        },
+        "restart": {
+          "pidBefore": 37992,
+          "pidAfter": 43192,
+          "sameDatabase": true,
+          "snapshot": {
+            "observedAt": "2026-12-08T16:36:06.409Z",
+            "servicePid": 43192,
+            "serviceAlive": true,
+            "serviceExitCode": null,
+            "spawnError": null,
+            "databaseIdentity": {
+              "oid": "17276",
+              "name": "cellora_mxex80m5_3q"
+            },
+            "checkpoint": {
+              "height": 16,
+              "hash": "0x38f49924630e16edd7861cb7fe0ff2bd964cb01a28556b7340d8b64b86789386"
+            },
+            "applicationState": {
+              "reorgLogRows": 1
+            },
+            "cells": {
+              "input": {
+                "state": "consumed",
+                "createdHeight": 0,
+                "consumedHeight": 15
+              },
+              "output": {
+                "state": "live",
+                "createdHeight": 15,
+                "consumedHeight": null
+              }
+            },
+            "records": {
+              "input": "consumed|15",
+              "output": "live|"
+            },
+            "error": null
+          },
+          "newBlock": "0x38f49924630e16edd7861cb7fe0ff2bd964cb01a28556b7340d8b64b86789386",
+          "outputRows": 1
+        }
+      },
+      "directory": "C:\\Users\\ADMIN\\Documents\\ChatGPT\\CKB\\reorg-lab\\runs\\week11-7012dd3f\\run-nuarT1\\service-run-3-1796747751545"
+    },
+    {
+      "time": "2026-12-08T16:36:07.645Z",
+      "event": "node_stopped",
+      "pid": 41212,
+      "exitCode": null,
+      "signal": "SIGTERM"
+    },
+    {
+      "time": "2026-12-08T16:36:07.646Z",
+      "event": "node_stopped",
+      "pid": 25112,
+      "exitCode": null,
+      "signal": "SIGTERM"
+    },
+    {
+      "time": "2026-12-08T16:36:07.647Z",
+      "event": "cleanup",
+      "servicePid": 43192,
+      "nodePids": [
+        41212,
+        25112
+      ],
+      "failures": [],
+      "verdict": "PASS"
+    },
+    {
+      "time": "2026-12-08T16:36:14.202Z",
+      "event": "node_stopped",
+      "pid": 44404,
+      "exitCode": null,
+      "signal": "SIGTERM"
+    },
+    {
+      "time": "2026-12-08T16:36:20.701Z",
+      "event": "snapshot",
+      "snapshot": {
+        "observedAt": "2026-12-08T16:36:20.591Z",
+        "servicePid": 36052,
+        "serviceAlive": true,
+        "serviceExitCode": null,
+        "spawnError": null,
+        "databaseIdentity": {
+          "oid": "17454",
+          "name": "cellora_mxex8blx_qh"
+        },
+        "checkpoint": {
+          "height": 4,
+          "hash": "0x96806f1f0654aabdfa30ab74e43fd5597ec0bc2063c7d44358d42615cdcdb54b"
+        },
+        "applicationState": {
+          "reorgLogRows": 0
+        },
+        "cells": {
+          "input": null,
+          "output": null
+        },
+        "records": {
+          "input": null,
+          "output": null
+        },
+        "error": null
+      },
+      "outcome": {
+        "verdict": "PASS",
+        "reason": "Canonical state and application assertion agree"
+      }
+    },
+    {
+      "time": "2026-12-08T16:36:20.702Z",
+      "event": "control_rpc_recovery",
+      "observed": {
+        "verdict": "ERROR",
+        "reason": "Canonical RPC observation unavailable"
+      },
+      "before": {
+        "observedAt": "2026-12-08T16:36:13.103Z",
+        "servicePid": 36052,
+        "serviceAlive": true,
+        "serviceExitCode": null,
+        "spawnError": null,
+        "databaseIdentity": {
+          "oid": "17454",
+          "name": "cellora_mxex8blx_qh"
+        },
+        "checkpoint": {
+          "height": 3,
+          "hash": "0xc75e31fdc2349273f28b510c1a7f6ca3a680032388021778498e1c45fc54917c"
+        },
+        "applicationState": {
+          "reorgLogRows": 0
+        },
+        "cells": {
+          "input": null,
+          "output": null
+        },
+        "records": {
+          "input": null,
+          "output": null
+        },
+        "error": null
+      },
+      "after": {
+        "observedAt": "2026-12-08T16:36:18.207Z",
+        "servicePid": 36052,
+        "serviceAlive": true,
+        "serviceExitCode": null,
+        "spawnError": null,
+        "databaseIdentity": {
+          "oid": "17454",
+          "name": "cellora_mxex8blx_qh"
+        },
+        "checkpoint": {
+          "height": 3,
+          "hash": "0xc75e31fdc2349273f28b510c1a7f6ca3a680032388021778498e1c45fc54917c"
+        },
+        "applicationState": {
+          "reorgLogRows": 0
+        },
+        "cells": {
+          "input": null,
+          "output": null
+        },
+        "records": {
+          "input": null,
+          "output": null
+        },
+        "error": null
+      },
+      "recovered": {
+        "observedAt": "2026-12-08T16:36:20.591Z",
+        "servicePid": 36052,
+        "serviceAlive": true,
+        "serviceExitCode": null,
+        "spawnError": null,
+        "databaseIdentity": {
+          "oid": "17454",
+          "name": "cellora_mxex8blx_qh"
+        },
+        "checkpoint": {
+          "height": 4,
+          "hash": "0x96806f1f0654aabdfa30ab74e43fd5597ec0bc2063c7d44358d42615cdcdb54b"
+        },
+        "applicationState": {
+          "reorgLogRows": 0
+        },
+        "cells": {
+          "input": null,
+          "output": null
+        },
+        "records": {
+          "input": null,
+          "output": null
+        },
+        "error": null
+      }
+    },
+    {
+      "time": "2026-12-08T16:36:20.702Z",
+      "event": "control_rpc_down",
+      "stalled": true,
+      "checkpoint": {
+        "height": 3,
+        "hash": "0xc75e31fdc2349273f28b510c1a7f6ca3a680032388021778498e1c45fc54917c"
+      },
+      "verdict": "PASS",
+      "directory": "C:\\Users\\ADMIN\\Documents\\ChatGPT\\CKB\\reorg-lab\\runs\\week11-7012dd3f\\run-nuarT1\\service-control-rpc-1796747767647"
+    },
+    {
+      "time": "2026-12-08T16:36:21.713Z",
+      "event": "node_stopped",
+      "pid": 5768,
+      "exitCode": null,
+      "signal": "SIGTERM"
+    },
+    {
+      "time": "2026-12-08T16:36:21.715Z",
+      "event": "cleanup",
+      "servicePid": 36052,
+      "nodePids": [
+        5768
+      ],
+      "failures": [],
+      "verdict": "PASS"
+    },
+    {
+      "time": "2026-12-08T16:36:31.998Z",
+      "event": "control_stopped_observation",
+      "observed": {
+        "verdict": "INCONCLUSIVE",
+        "reason": "Indexer is not running"
+      },
+      "stale": {
+        "observedAt": "2026-12-08T16:36:28.371Z",
+        "servicePid": 37140,
+        "serviceAlive": true,
+        "serviceExitCode": null,
+        "spawnError": null,
+        "databaseIdentity": {
+          "oid": "17632",
+          "name": "cellora_mxex8npa_aa"
+        },
+        "checkpoint": {
+          "height": 7,
+          "hash": "0x0fc81f60e96e7dd3e76697be2621ff65732a6eee9d1b81f09f143db3f2d4e573"
+        },
+        "applicationState": {
+          "reorgLogRows": 0
+        },
+        "cells": {
+          "input": null,
+          "output": null
+        },
+        "records": {
+          "input": null,
+          "output": null
+        },
+        "error": null
+      },
+      "duringStop": {
+        "observedAt": "2026-12-08T16:36:31.841Z",
+        "servicePid": 37140,
+        "serviceAlive": false,
+        "serviceExitCode": null,
+        "spawnError": null,
+        "databaseIdentity": {
+          "oid": "17632",
+          "name": "cellora_mxex8npa_aa"
+        },
+        "checkpoint": {
+          "height": 7,
+          "hash": "0x0fc81f60e96e7dd3e76697be2621ff65732a6eee9d1b81f09f143db3f2d4e573"
+        },
+        "applicationState": {
+          "reorgLogRows": 0
+        },
+        "cells": {
+          "input": null,
+          "output": null
+        },
+        "records": {
+          "input": null,
+          "output": null
+        },
+        "error": null
+      }
+    },
+    {
+      "time": "2026-12-08T16:36:35.443Z",
+      "event": "snapshot",
+      "snapshot": {
+        "observedAt": "2026-12-08T16:36:35.333Z",
+        "servicePid": 44404,
+        "serviceAlive": true,
+        "serviceExitCode": null,
+        "spawnError": null,
+        "databaseIdentity": {
+          "oid": "17632",
+          "name": "cellora_mxex8npa_aa"
+        },
+        "checkpoint": {
+          "height": 12,
+          "hash": "0xcde70f2502aa821462cd900a462b44573f30a501c69a7e09a32ace8f26ab6789"
+        },
+        "applicationState": {
+          "reorgLogRows": 1
+        },
+        "cells": {
+          "input": null,
+          "output": null
+        },
+        "records": {
+          "input": null,
+          "output": null
+        },
+        "error": null
+      },
+      "outcome": {
+        "verdict": "PASS",
+        "reason": "Canonical state and application assertion agree"
+      }
+    },
+    {
+      "time": "2026-12-08T16:36:35.444Z",
+      "event": "control_service_stopped",
+      "verdict": "PASS",
+      "frozen": true,
+      "recovered": true,
+      "reorgLogRows": 1,
+      "orphanHash": "0x0fc81f60e96e7dd3e76697be2621ff65732a6eee9d1b81f09f143db3f2d4e573",
+      "canonicalHash": "0x345466de651452bd4cc1457821d565192678ce5019d6bdc1677db9e4f058a0f4",
+      "sameDatabase": true,
+      "directory": "C:\\Users\\ADMIN\\Documents\\ChatGPT\\CKB\\reorg-lab\\runs\\week11-7012dd3f\\run-nuarT1\\service-control-stopped-1796747781716"
+    },
+    {
+      "time": "2026-12-08T16:36:36.453Z",
+      "event": "node_stopped",
+      "pid": 20008,
+      "exitCode": null,
+      "signal": "SIGTERM"
+    },
+    {
+      "time": "2026-12-08T16:36:36.458Z",
+      "event": "node_stopped",
+      "pid": 36076,
+      "exitCode": null,
+      "signal": "SIGTERM"
+    },
+    {
+      "time": "2026-12-08T16:36:36.460Z",
+      "event": "cleanup",
+      "servicePid": 44404,
+      "nodePids": [
+        20008,
+        36076
+      ],
+      "failures": [],
+      "verdict": "PASS"
+    }
+  ],
+  "results": [
+    {
+      "run": 1,
+      "txHash": "0xf08aa6e421fdb6d3c3286fd3e139651462e339d2cc02f326d6451404e2a2f621",
+      "stages": {
+        "committed": {
+          "checkpoint": {
+            "height": 7,
+            "hash": "0x9506c66f87606598208eee1d23c98c00226c397a5be651cf6a788995f91ac06c"
+          },
+          "input": "consumed",
+          "output": "live",
+          "dbOid": "16920",
+          "oldBlockHash": "0x9506c66f87606598208eee1d23c98c00226c397a5be651cf6a788995f91ac06c",
+          "oldHeight": "0x7"
+        },
+        "reorg": {
+          "checkpoint": {
+            "height": 12,
+            "hash": "0x51e81d411cea59aa031f8fcdc906bd3e5c5f591f869fc0eec9494a4b8e3a149f"
+          },
+          "input": "live",
+          "output": null,
+          "reorgLogRows": 1,
+          "canonicalAtOldHeight": "0x6f7e23be146ec2e6eb0437dcbade8d4d228a0c4d33d077838252e7b60d91f131"
+        },
+        "recommit": {
+          "blockHash": "0x9e0838ba6c5a3a3bf2fd93245814f819763a581ff97e712f5c9db792c07d09e4",
+          "outputRows": 1,
+          "checkpoint": {
+            "height": 14,
+            "hash": "0x9e0838ba6c5a3a3bf2fd93245814f819763a581ff97e712f5c9db792c07d09e4"
+          }
+        },
+        "restart": {
+          "pidBefore": 10884,
+          "pidAfter": 7672,
+          "sameDatabase": true,
+          "snapshot": {
+            "observedAt": "2026-12-08T16:35:35.775Z",
+            "servicePid": 7672,
+            "serviceAlive": true,
+            "serviceExitCode": null,
+            "spawnError": null,
+            "databaseIdentity": {
+              "oid": "16920",
+              "name": "cellora_mxex7c0c_vp"
+            },
+            "checkpoint": {
+              "height": 15,
+              "hash": "0x7330f630c4b86c3a9f2dbb8e2d9acdc20ba2bb9908f2cf1348bbc747af6d2e82"
+            },
+            "applicationState": {
+              "reorgLogRows": 1
+            },
+            "cells": {
+              "input": {
+                "state": "consumed",
+                "createdHeight": 0,
+                "consumedHeight": 14
+              },
+              "output": {
+                "state": "live",
+                "createdHeight": 14,
+                "consumedHeight": null
+              }
+            },
+            "records": {
+              "input": "consumed|14",
+              "output": "live|"
+            },
+            "error": null
+          },
+          "newBlock": "0x7330f630c4b86c3a9f2dbb8e2d9acdc20ba2bb9908f2cf1348bbc747af6d2e82",
+          "outputRows": 1
+        }
+      },
+      "verdict": "PASS",
+      "directory": "C:\\Users\\ADMIN\\Documents\\ChatGPT\\CKB\\reorg-lab\\runs\\week11-7012dd3f\\run-nuarT1\\service-run-1-1796747719698"
+    },
+    {
+      "run": 2,
+      "txHash": "0xf08aa6e421fdb6d3c3286fd3e139651462e339d2cc02f326d6451404e2a2f621",
+      "stages": {
+        "committed": {
+          "checkpoint": {
+            "height": 7,
+            "hash": "0x539fb4b2e09e4e42ae0b3e3a9906e64e94dec00df7703e5e66603e387a238fba"
+          },
+          "input": "consumed",
+          "output": "live",
+          "dbOid": "17098",
+          "oldBlockHash": "0x539fb4b2e09e4e42ae0b3e3a9906e64e94dec00df7703e5e66603e387a238fba",
+          "oldHeight": "0x7"
+        },
+        "reorg": {
+          "checkpoint": {
+            "height": 11,
+            "hash": "0x5bf32431e05ecd8d0e5f840e47b423a65fb6d74f668c375f57096d8f6cfbb43e"
+          },
+          "input": "live",
+          "output": null,
+          "reorgLogRows": 1,
+          "canonicalAtOldHeight": "0xd61a755c7016c515fd44563c77339672f88c82f1cc42dae8691fe5bb65ce5c6e"
+        },
+        "recommit": {
+          "blockHash": "0x61ba373c71678fd7a088c8c93bc5e486ee62ff424d48403cf7c8331a6991b103",
+          "outputRows": 1,
+          "checkpoint": {
+            "height": 14,
+            "hash": "0x61ba373c71678fd7a088c8c93bc5e486ee62ff424d48403cf7c8331a6991b103"
+          }
+        },
+        "restart": {
+          "pidBefore": 26712,
+          "pidAfter": 44472,
+          "sameDatabase": true,
+          "snapshot": {
+            "observedAt": "2026-12-08T16:35:50.330Z",
+            "servicePid": 44472,
+            "serviceAlive": true,
+            "serviceExitCode": null,
+            "spawnError": null,
+            "databaseIdentity": {
+              "oid": "17098",
+              "name": "cellora_mxex7pep_8n"
+            },
+            "checkpoint": {
+              "height": 15,
+              "hash": "0xb0d704ddd0b65a081110f6ce9a79c8186768176dd2b35b6a4f83e3d3017beb10"
+            },
+            "applicationState": {
+              "reorgLogRows": 1
+            },
+            "cells": {
+              "input": {
+                "state": "consumed",
+                "createdHeight": 0,
+                "consumedHeight": 14
+              },
+              "output": {
+                "state": "live",
+                "createdHeight": 14,
+                "consumedHeight": null
+              }
+            },
+            "records": {
+              "input": "consumed|14",
+              "output": "live|"
+            },
+            "error": null
+          },
+          "newBlock": "0xb0d704ddd0b65a081110f6ce9a79c8186768176dd2b35b6a4f83e3d3017beb10",
+          "outputRows": 1
+        }
+      },
+      "verdict": "PASS",
+      "directory": "C:\\Users\\ADMIN\\Documents\\ChatGPT\\CKB\\reorg-lab\\runs\\week11-7012dd3f\\run-nuarT1\\service-run-2-1796747736981"
+    },
+    {
+      "run": 3,
+      "txHash": "0xf08aa6e421fdb6d3c3286fd3e139651462e339d2cc02f326d6451404e2a2f621",
+      "stages": {
+        "committed": {
+          "checkpoint": {
+            "height": 8,
+            "hash": "0x677850b7aa39dd59f0c24ca7696b9ae6ec54093381fe5d03be0ed77f0d9b0c92"
+          },
+          "input": "consumed",
+          "output": "live",
+          "dbOid": "17276",
+          "oldBlockHash": "0x677850b7aa39dd59f0c24ca7696b9ae6ec54093381fe5d03be0ed77f0d9b0c92",
+          "oldHeight": "0x8"
+        },
+        "reorg": {
+          "checkpoint": {
+            "height": 12,
+            "hash": "0x6cce8c752404f44402f5380e5bc35d36ccfc8c930fbf58fdf4ade012382a878d"
+          },
+          "input": "live",
+          "output": null,
+          "reorgLogRows": 1,
+          "canonicalAtOldHeight": "0xe7f6b8b735994691ed09c499c434de1da9b80eaf5d1749b7187b63be856e8aee"
+        },
+        "recommit": {
+          "blockHash": "0x534d9379c56b93a2aa535ac8db180591959fe7c5c8659b051ec57489c34b52a0",
+          "outputRows": 1,
+          "checkpoint": {
+            "height": 15,
+            "hash": "0x534d9379c56b93a2aa535ac8db180591959fe7c5c8659b051ec57489c34b52a0"
+          }
+        },
+        "restart": {
+          "pidBefore": 37992,
+          "pidAfter": 43192,
+          "sameDatabase": true,
+          "snapshot": {
+            "observedAt": "2026-12-08T16:36:06.409Z",
+            "servicePid": 43192,
+            "serviceAlive": true,
+            "serviceExitCode": null,
+            "spawnError": null,
+            "databaseIdentity": {
+              "oid": "17276",
+              "name": "cellora_mxex80m5_3q"
+            },
+            "checkpoint": {
+              "height": 16,
+              "hash": "0x38f49924630e16edd7861cb7fe0ff2bd964cb01a28556b7340d8b64b86789386"
+            },
+            "applicationState": {
+              "reorgLogRows": 1
+            },
+            "cells": {
+              "input": {
+                "state": "consumed",
+                "createdHeight": 0,
+                "consumedHeight": 15
+              },
+              "output": {
+                "state": "live",
+                "createdHeight": 15,
+                "consumedHeight": null
+              }
+            },
+            "records": {
+              "input": "consumed|15",
+              "output": "live|"
+            },
+            "error": null
+          },
+          "newBlock": "0x38f49924630e16edd7861cb7fe0ff2bd964cb01a28556b7340d8b64b86789386",
+          "outputRows": 1
+        }
+      },
+      "verdict": "PASS",
+      "directory": "C:\\Users\\ADMIN\\Documents\\ChatGPT\\CKB\\reorg-lab\\runs\\week11-7012dd3f\\run-nuarT1\\service-run-3-1796747751545"
+    }
+  ],
+  "controls": {
+    "rpcDown": "PASS",
+    "serviceStopped": "PASS"
+  }
+}

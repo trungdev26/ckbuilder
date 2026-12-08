@@ -26,14 +26,19 @@ async function main(){
  const child=spawn(process.execPath,[path.join(__dirname,'scenario.cjs')],{env,windowsHide:true,stdio:['ignore',fd,fd]});fs.closeSync(fd);
  child.once('error',error=>{fs.writeFileSync(path.join(dir,'launch-error.json'),JSON.stringify({verdict:'ERROR',error:error.message}));});
  const exit=await new Promise(resolve=>{child.once('error',()=>resolve(1));child.once('exit',code=>resolve(code??1));});
+ const status=finalizeRun(dir,exit);
+ console.log(JSON.stringify({event:'run_finished',...status,directory:dir}));process.exitCode=status.exitCode;
+}
+function finalizeRun(dir,exit){
  const reports=fs.readdirSync(dir).filter(f=>/^evidence-service-.*\.json$/.test(f));
  const status={exitCode:exit,report:reports.length?reports[0]:null};
- if(!status.report){fs.writeFileSync(path.join(dir,'interrupted.json'),JSON.stringify({verdict:'ERROR',reason:'Scenario exited before final report; inspect journal and console.log'}));}
+ if(!status.report){status.exitCode=exit||1;fs.writeFileSync(path.join(dir,'interrupted.json'),JSON.stringify({verdict:'ERROR',reason:'Scenario exited before final report; inspect journal and console.log'}));}
  if(status.report){
   try { status.htmlReport=path.basename(exportReport(readEvidence(path.join(dir,status.report)),path.join(dir,'report.html'))); }
   catch(error){ status.reportError=error.message; status.exitCode=1; }
  }
  fs.writeFileSync(path.join(dir,'result.json'),JSON.stringify(status,null,2));
- console.log(JSON.stringify({event:'run_finished',...status,directory:dir}));process.exitCode=status.exitCode;
+ return status;
 }
-main().catch(error=>{console.error(JSON.stringify({verdict:'ERROR',error:error.message}));process.exitCode=1;});
+module.exports={finalizeRun};
+if(require.main===module)main().catch(error=>{console.error(JSON.stringify({verdict:'ERROR',error:error.message}));process.exitCode=1;});

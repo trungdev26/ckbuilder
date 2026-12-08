@@ -1,4 +1,4 @@
-# CKB Reorg Lab — Week 10 reproduction prototype
+# CKB Reorg Lab — Week 11 reliability prototype
 
 Run a real two-node CKB reorg and check a separately running Cellora indexer's PostgreSQL state. This packages the Week 7 scenario; it is not yet a general adapter framework.
 
@@ -52,7 +52,7 @@ Each invocation creates a fresh `run-*` directory containing:
 - `report.html`: self-contained readable report with the original evidence embedded.
 - Child node/indexer logs and node databases in their trial subdirectories.
 
-Normal success exits 0; failed setup/scenario/control exits nonzero. If the child exits before producing a report, `interrupted.json` records ERROR and points to the journal. Preflight failures print ERROR and do not start a scenario.
+Normal success exits 0; failed setup/scenario/control exits nonzero. If the child exits before producing a report, `interrupted.json` records ERROR and points to the journal. The CLI exits nonzero even if that child returned 0; missing terminal evidence is not a successful run. Preflight failures print ERROR and do not start a scenario.
 
 A control's PASS means it correctly detected an intentionally unavailable dependency and later recovered. It is not proof that a stopped application processed reorgs. Read `observed.verdict` in the corresponding control journal entry.
 
@@ -82,3 +82,16 @@ These are reported observations from the runner, not independent verification of
 
 Week 9 verified a new package directory with freshly installed npm dependencies, isolated ports and the existing CKB/Cellora/PostgreSQL installations. This is same-machine reproduction, not a fresh-machine installation test.
 Week 10 additionally verified copied CKB/Cellora binaries at relative paths containing spaces and a newly initialized PostgreSQL cluster on port 5436. The same-machine and independent-reproduction limitations still apply.
+
+## Reliability rehearsal
+
+The Windows-only acceptance script in `../week11/reliability-check.cjs` runs three trials, an injected node-process-loss run, and a healthy run afterward using the same configured ports:
+
+```powershell
+# From the repository root, with the dedicated PostgreSQL cluster running:
+node week11/reliability-check.cjs reorg-lab/config.local.json reorg-lab/runs/reliability-evidence
+```
+
+Choose a new output directory. The script asserts expected verdicts and copies reports, journals and logs. It intentionally stops node A only after checking the listener's executable and command line belong to its own process-loss run. The injected run should exit 1 and report ERROR; that is the expected test outcome, not a passing application trial. Its controls and cleanup must still pass, and the subsequent healthy run must exit 0.
+
+This checks controlled node-process loss while the CLI/scenario remain alive. It does not cover killing the CLI, machine crashes, power loss or automatic orphan recovery. Keep the normal-cleanup and process-supervisor limitations above in mind.

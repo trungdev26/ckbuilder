@@ -1,0 +1,3 @@
+{"event":"doctor_passed","node":"v22.23.2","ckb":"ckb 0.208.0 (585395c 2026-07-14)","ports":{"rpcA":23114,"p2pB":23215,"metrics":23100,"p2pA":23115,"rpcB":23214},"target":"Cellora indexer","trials":1}
+Artifacts: C:\Users\ADMIN\Documents\ChatGPT\CKB\reorg-lab\runs\week11-7012dd3f\run-C4hXqU
+{"event":"run_finished","exitCode":1,"report":"evidence-service-1796747871118.json","htmlReport":"report.html","directory":"C:\\Users\\ADMIN\\Documents\\ChatGPT\\CKB\\reorg-lab\\runs\\week11-7012dd3f\\run-C4hXqU"}

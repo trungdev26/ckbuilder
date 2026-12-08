@@ -1,0 +1,12 @@
+{
+  "checkedPorts": [
+    5436,
+    23114,
+    23115,
+    23214,
+    23215,
+    23100
+  ],
+  "remainingListeners": [],
+  "postgresStopExitCode": 0
+}
